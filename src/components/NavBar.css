@@ -1,0 +1,93 @@
+/* NavBar — soft glassy bar with a pink underline. */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 250, 252, 0.7);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1.5px solid var(--pink-soft);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--pink), var(--lilac), var(--maroon-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-brand-mark {
+  font-size: 1.2rem;
+  -webkit-text-fill-color: initial; /* keep the emoji colored */
+}
+
+.nav-links { display: flex; gap: 34px; }
+
+.nav-link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+.nav-link:hover { color: var(--maroon); }
+.nav-link.active { color: var(--maroon); }
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--lilac));
+  border-radius: var(--radius-pill);
+}
+
+.nav-actions { display: flex; gap: 6px; }
+
+.nav-icon-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  padding: 9px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.nav-icon-btn:hover { background: var(--pink-wash); transform: scale(1.1); }
+
+.nav-cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: linear-gradient(135deg, var(--pink), var(--maroon-soft));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 6px rgba(255, 158, 196, 0.6);
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+}

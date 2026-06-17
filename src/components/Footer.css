@@ -1,0 +1,46 @@
+/* Footer — soft and on-brand. */
+
+.footer {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px);
+  border-top: 2px solid var(--pink-soft);
+  margin-top: 90px;
+  padding: 44px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-name {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  background: linear-gradient(120deg, var(--pink), var(--lilac));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-copy { margin: 0; font-size: 0.82rem; color: var(--ink-faint); font-weight: 500; }
+
+.footer-links { display: flex; gap: 30px; flex-wrap: wrap; }
+
+.footer-link {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.footer-link:hover { color: var(--maroon); }
+
+.footer-social { display: flex; gap: 14px; }
+.footer-social-link {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-social-link:hover { color: var(--maroon); transform: scale(1.15) rotate(-8deg); }
