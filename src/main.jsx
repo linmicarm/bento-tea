@@ -11,7 +11,11 @@ import Fridge from "./pages/Fridge.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>
-      <BrowserRouter>
+      {/* basename matches the Vite `base` so routes resolve under
+          the /bento-tea/ GitHub Pages subpath. import.meta.env.BASE_URL
+          is "/bento-tea/" in the build and "/" in dev, so this works
+          in both without changes. */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/discover" element={<Menu />} />

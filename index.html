@@ -6,6 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bento Tea — Steeped with love</title>
 
+    <!-- SPA redirect decoder (pairs with public/404.html).
+         Restores the real route from the ?/ param that 404.html
+         encoded, so deep links and refreshes land on the right page
+         with a clean URL. Must run before the app mounts. -->
+    <script>
+      (function () {
+        var l = window.location;
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })();
+    </script>
+
     <!-- Fonts: Fraunces (display), Poppins (body), Space Mono (utility) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
