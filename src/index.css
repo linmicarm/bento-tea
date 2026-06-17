@@ -70,13 +70,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  /* Soft cream base with faint candy light in the corners. */
-  background:
-    radial-gradient(ellipse 50% 40% at 0% 0%, var(--pink-wash) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 100% 8%, var(--sky-wash) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, var(--mint-wash) 0%, transparent 60%),
-    var(--cream);
-  background-attachment: fixed;
+  background: var(--cream);
   color: var(--ink);
   line-height: 1.6;
   font-weight: 600;          /* chunkier body weight suits the style */

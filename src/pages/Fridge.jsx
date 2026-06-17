@@ -195,7 +195,11 @@ export default function Fridge() {
             </div>
           </div>
           <div className="fridge-pairings-visual" aria-hidden="true">
-            <div className="fridge-pairings-bottle" />
+            <div className="fridge-pairings-bottle">
+              {img("pairings-bottle") && (
+                <img src={img("pairings-bottle").file} alt={img("pairings-bottle").alt} />
+              )}
+            </div>
             <span className="fridge-pairings-new">New Arrival</span>
           </div>
         </section>

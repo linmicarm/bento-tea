@@ -77,13 +77,6 @@ export default function Landing() {
       <main>
         {/* ---- HERO --------------------------------------------- */}
         <section className="hero">
-          {/* CSS-drawn sticker doodles (decorative, no emoji). */}
-          <span className="hero-doodle doodle-star d-top" aria-hidden="true" />
-          <span className="hero-doodle doodle-star d-small" aria-hidden="true" />
-          <span className="hero-doodle doodle-blob d-bl" aria-hidden="true" />
-          <span className="hero-doodle doodle-blob d-tr" aria-hidden="true" />
-          <span className="hero-doodle doodle-ring" aria-hidden="true" />
-
           <div className="container hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">Ready-to-sip rituals</p>
@@ -91,7 +84,7 @@ export default function Landing() {
                   "Sunshine" in italic display — the signature
                   typographic moment of the page. */}
               <h1 className="hero-title">
-                Sip the
+                <span className="hero-title-line">Sip the</span>
                 <span className="hero-title-accent">Sunshine</span>
               </h1>
               <p className="hero-text">
@@ -169,7 +162,11 @@ export default function Landing() {
         {/* ---- THE SIPPING RITUAL ------------------------------- */}
         <section className="ritual">
           <div className="container ritual-inner">
-            <div className="ritual-visual" aria-hidden="true" />
+            <div className="ritual-visual" aria-hidden="true">
+              {img("matcha-feature") && (
+                <img src={img("matcha-feature").file} alt="" />
+              )}
+            </div>
             <div className="ritual-content">
               <p className="eyebrow">Mindfulness</p>
               <h2 className="section-title">The Sipping Ritual</h2>

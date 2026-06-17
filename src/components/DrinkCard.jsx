@@ -54,6 +54,11 @@ export default function DrinkCard({ drink }) {
             src={img(drink.id).file}
             alt={img(drink.id).alt}
             loading="lazy"
+            /* Optional per-image focal point. If an image entry sets
+               a `position` (e.g. "center top"), use it to control
+               which part stays visible when cropped; otherwise the
+               CSS default (center) applies. */
+            style={img(drink.id).position ? { objectPosition: img(drink.id).position } : undefined}
           />
         )}
         {/* The category badge (Latte / Fruity / etc.) pinned top-left. */}
