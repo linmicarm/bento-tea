@@ -1,93 +1,94 @@
 /* ============================================
    Bento Tea — Design Tokens & Base Styles
-   "magical girl tea shop" — full kawaii,
-   pink + lavender, sparkles, soft glow.
+   "kawaii sticker-book" — thick outlines, chunky
+   offset shadows, doodles, pastel rainbow pop.
    ============================================ */
 
 :root {
-  /* Brand — softer maroon, now sharing the stage with pink+lilac */
+  /* Pastel rainbow palette — candy-bright but soft. */
+  --pink:    #ff8fb8;
+  --pink-d:  #f25f93;
+  --peach:   #ffb27a;
+  --butter:  #ffe08a;
+  --mint:    #8fe3c0;
+  --sky:     #8fd0f0;
+  --lilac:   #c3a4f5;
+  --lilac-d: #a47fe8;
+  --berry:   #e0577f;
+
+  /* Washes (tints used for fills) */
+  --pink-wash:  #ffe4ee;
+  --mint-wash:  #dcf6ec;
+  --sky-wash:   #def0fb;
+  --lilac-wash: #efe6fd;
+  --butter-wash:#fff5d6;
+  --peach-wash: #ffe9d6;
+
+  /* Surfaces — warm cream base, not pink everywhere */
+  --cream:      #fff7ec;
+  --cream-deep: #fdeed8;
+  --card:       #ffffff;
+
+  /* The defining sticker-book ink: a dark warm outline color */
+  --ink:       #4a3526;
+  --ink-soft:  #8a7259;
+  --ink-faint: #b8a48c;
+  --outline:   #3d2b1f;   /* near-black brown for outlines */
+
+  /* Brand maroon kept for a couple accents */
   --maroon: #b03a63;
-  --maroon-deep: #8f2d4f;
-  --maroon-soft: #d06088;
 
-  /* The magical-girl core: pink + lavender */
-  --pink: #ff9ec4;
-  --pink-soft: #ffd1e3;
-  --pink-wash: #ffeaf3;
-  --lilac: #c8a8f0;
-  --lilac-soft: #e3d2fb;
-  --lilac-wash: #f3ecfd;
-  --mint: #b8ecdc;          /* tiny accent for variety */
-  --butter: #fff0b8;        /* sparkle / star color */
-
-  /* Surfaces — light, dreamy, never dark */
-  --cream: #fffafc;
-  --cream-card: #ffffff;
-  --sand: #f6eefa;
-
-  /* Ink — warm plum-grey, not harsh black */
-  --ink: #5a3a4d;
-  --ink-soft: #97798a;
-  --ink-faint: #c4a9ba;
-
-  /* Accent / status */
-  --terracotta: #ffb38a;
-  --terracotta-soft: #ffe6d6;
-  --warn: #e8688a;
+  --warn: #e0577f;
 
   /* Type */
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Quicksand", "Poppins", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
 
-  /* Geometry — rounder everything */
+  /* Geometry — big rounded sticker corners */
   --radius-sm: 14px;
-  --radius: 22px;
-  --radius-lg: 32px;
+  --radius: 20px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
-  /* Soft pink/lilac glow shadows instead of grey */
-  --shadow-card: 0 10px 30px rgba(208, 96, 136, 0.14);
-  --shadow-soft: 0 6px 20px rgba(200, 168, 240, 0.16);
-  --shadow-glow: 0 0 24px rgba(255, 158, 196, 0.4);
+  /* THE signature: thick outline + chunky offset shadow.
+     These two variables define the whole sticker look. */
+  --bd: 2.5px solid var(--outline);
+  --bd-thick: 3px solid var(--outline);
+  --pop: 5px 5px 0 var(--outline);        /* hard offset shadow */
+  --pop-lg: 7px 7px 0 var(--outline);
+  --pop-color: 5px 5px 0;                  /* use with a color after */
 
-  /* Layout — wider, fills the screen */
-  --maxw: 1280px;
-  --gap: 28px;
+  --maxw: 1200px;
 }
 
-/* Force light rendering so OS dark mode can't bleed through.
-   This is what was making the whole site look dark before. */
 :root { color-scheme: light; }
-
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  /* Dreamy gradient wash instead of flat color — cream drifting
-     into pink and lilac at the edges. This is the atmosphere. */
+  /* Soft cream base with faint candy light in the corners. */
   background:
-    radial-gradient(ellipse 80% 50% at 15% 0%, var(--pink-wash) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 95% 10%, var(--lilac-wash) 0%, transparent 55%),
-    radial-gradient(ellipse 90% 60% at 50% 100%, var(--pink-wash) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 0%, var(--pink-wash) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 8%, var(--sky-wash) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, var(--mint-wash) 0%, transparent 60%),
     var(--cream);
   background-attachment: fixed;
   color: var(--ink);
   line-height: 1.6;
-  font-weight: 500;
+  font-weight: 600;          /* chunkier body weight suits the style */
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  color: var(--maroon);
-  line-height: 1.08;
+  color: var(--ink);
+  line-height: 1.05;
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -99,83 +100,90 @@ img { display: block; max-width: 100%; }
   width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 28px;
 }
 
-/* Buttons — gradient fills with a soft glow and a bouncy press */
+/* ---- Buttons: candy stickers with hard shadow + press --------- */
 .btn {
-  border: none;
+  border: var(--bd-thick);
   border-radius: var(--radius-pill);
-  padding: 14px 28px;
+  padding: 13px 26px;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.92rem;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.2s ease, filter 0.2s ease;
+  font-size: 0.95rem;
+  color: var(--ink);
+  box-shadow: var(--pop);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.btn-primary {
-  background: linear-gradient(135deg, var(--pink) 0%, var(--maroon-soft) 100%);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(255, 158, 196, 0.45);
-}
-.btn-primary:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.05); }
-.btn-primary:active { transform: translateY(0) scale(0.98); }
-.btn-ghost {
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--maroon);
-  border: 2px solid var(--pink-soft);
-  backdrop-filter: blur(4px);
-}
-.btn-ghost:hover { background: var(--pink-wash); transform: translateY(-2px) scale(1.03); border-color: var(--pink); }
-.btn-ghost:active { transform: scale(0.98); }
+/* The satisfying "press into the page" interaction: on hover the
+   sticker lifts, on click it presses down and the shadow shrinks. */
+.btn:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-lg); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--outline); }
+.btn-primary { background: var(--pink); }
+.btn-ghost { background: var(--butter); }
 
-/* Focus visibility — accessibility floor, on-brand */
+/* Focus visibility */
 :focus-visible {
-  outline: 3px solid var(--lilac);
+  outline: 3px solid var(--lilac-d);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-/* Pill tag */
+/* Pill tag — a little outlined sticker */
 .tag {
   display: inline-block;
-  background: var(--pink-wash);
-  color: var(--maroon);
+  background: var(--butter);
+  color: var(--ink);
+  border: var(--bd);
   border-radius: var(--radius-pill);
   padding: 4px 14px;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--outline);
 }
 
+/* Eyebrow as a sticker pill */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--maroon-soft);
-  font-weight: 700;
-}
-
-/* ---- Sparkle: the signature element ---------------------------
-   A reusable twinkling star. Drop ✦ in a .sparkle span anywhere
-   and it gently pulses + rotates. Used in the hero and on hovers. */
-.sparkle {
   display: inline-block;
-  color: var(--butter);
-  animation: twinkle 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 0 4px rgba(255, 240, 184, 0.8));
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--mint);
+  border: var(--bd);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  box-shadow: 3px 3px 0 var(--outline);
 }
-.sparkle.s2 { animation-delay: 0.6s; color: var(--pink); }
-.sparkle.s3 { animation-delay: 1.2s; color: var(--lilac); }
 
+/* Reusable "sticker card" surface other components can opt into. */
+.sticker {
+  background: var(--card);
+  border: var(--bd-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--pop);
+}
+
+/* ---- Doodles / stickers -------------------------------------- */
+.doodle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: bobble 4s ease-in-out infinite;
+}
+@keyframes bobble {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
 @keyframes twinkle {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
-  50% { transform: scale(1.35) rotate(20deg); opacity: 1; }
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.3) rotate(20deg); opacity: 1; }
 }
-
-/* Gentle float for hero elements */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }

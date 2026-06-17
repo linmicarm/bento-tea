@@ -1,247 +1,105 @@
-/* Fridge dashboard — kawaii dashboard. */
+/* Fridge — sticker style dashboard. */
+.fridge { padding: 48px 28px 0; }
 
-.fridge { padding: 48px 32px 0; }
-
-.fridge-top {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 28px;
-  margin-bottom: 64px;
-}
+.fridge-top { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; margin-bottom: 64px; }
 
 .fridge-feature {
   position: relative;
-  background: linear-gradient(150deg, var(--pink-soft) 0%, var(--lilac-soft) 100%);
+  background: var(--pink-wash);
+  border: var(--bd-thick);
   border-radius: var(--radius-lg);
-  padding: 44px;
+  padding: 40px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-}
-.fridge-feature::after {
-  content: "✦";
-  position: absolute;
-  top: 24px;
-  right: 30px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 1.8rem;
-  animation: twinkle 3s ease-in-out infinite;
+  box-shadow: var(--pop-lg);
 }
 .fridge-feature-tag {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--pink), var(--maroon-soft));
-  color: #fff;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 18px;
+  display: inline-block; background: var(--pink); color: var(--ink);
+  border: var(--bd); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0 var(--outline); margin-bottom: 18px;
 }
-.fridge-feature-title {
-  font-size: clamp(2.2rem, 5vw, 3rem);
-  color: var(--maroon-deep);
-  margin-bottom: 14px;
-  max-width: 60%;
-}
-.fridge-feature-text {
-  color: var(--ink);
-  font-size: 0.95rem;
-  max-width: 52%;
-  margin-bottom: 26px;
-  font-weight: 500;
-}
-.fridge-feature-ready {
-  margin: 18px 0 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--maroon);
-}
+.fridge-feature-title { font-size: clamp(2.2rem, 5vw, 3rem); color: var(--ink); margin-bottom: 14px; max-width: 60%; }
+.fridge-feature-text { color: var(--ink-soft); font-size: 0.95rem; max-width: 52%; margin-bottom: 26px; font-weight: 600; }
+.fridge-feature-ready { margin: 18px 0 0; font-size: 0.85rem; font-weight: 700; color: var(--pink-d); }
 .fridge-feature-circle {
-  position: absolute;
-  top: 50%;
-  right: -30px;
-  transform: translateY(-50%);
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: radial-gradient(circle at 38% 32%, #fff, var(--mint) 60%, #8ed9bf);
-  box-shadow: inset -16px -16px 40px rgba(176, 58, 99, 0.12), var(--shadow-glow);
+  position: absolute; top: 50%; right: -30px; transform: translateY(-50%);
+  width: 250px; height: 250px; border-radius: 50%; overflow: hidden;
+  background: var(--mint); border: var(--bd-thick);
+  box-shadow: var(--pop-lg);
 }
 .fridge-feature-circle img { width: 100%; height: 100%; object-fit: cover; }
 
 .fridge-summary {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(6px);
+  background: var(--butter-wash);
+  border: var(--bd-thick);
   border-radius: var(--radius-lg);
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--pink-soft);
+  padding: 28px; display: flex; flex-direction: column;
+  box-shadow: var(--pop-lg);
 }
-.fridge-summary-title { font-size: 1.2rem; color: var(--maroon); margin-bottom: 20px; }
+.fridge-summary-title { font-size: 1.2rem; color: var(--ink); margin-bottom: 20px; }
 .fridge-summary-list { margin: 0 0 22px; }
-.fridge-summary-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 13px 0;
-  border-bottom: 1.5px solid var(--pink-wash);
-  font-size: 0.9rem;
-}
-.fridge-summary-row dt { color: var(--ink-soft); margin: 0; font-weight: 500; }
+.fridge-summary-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 2px dotted var(--ink-faint); font-size: 0.9rem; }
+.fridge-summary-row dt { color: var(--ink-soft); margin: 0; font-weight: 600; }
 .fridge-summary-row dd { margin: 0; font-weight: 700; color: var(--ink); }
 .fridge-summary-row dd.warn { color: var(--warn); }
 .fridge-summary-btn { margin-top: auto; }
 
 .fridge-stock-head { margin-bottom: 28px; }
-
-.fridge-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 22px;
-  align-items: start;
-}
+.fridge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; align-items: start; }
 
 .fridge-big-card {
-  grid-column: span 2;
-  background: var(--cream-card);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-card);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  grid-column: span 2; background: var(--card);
+  border: var(--bd-thick); border-radius: var(--radius-lg);
+  padding: 26px; box-shadow: var(--pop-lg);
 }
-.fridge-big-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 18px;
-}
-.fridge-big-circle { width: 70px; height: 70px; border-radius: 50%; box-shadow: var(--shadow-soft); overflow: hidden; }
+.fridge-big-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.fridge-big-circle { width: 70px; height: 70px; border-radius: 50%; border: var(--bd); box-shadow: 3px 3px 0 var(--outline); overflow: hidden; }
 .fridge-big-circle img { width: 100%; height: 100%; object-fit: cover; }
-.fridge-low-badge {
-  background: var(--terracotta-soft);
-  color: var(--warn);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-}
+.fridge-low-badge { background: var(--peach); color: var(--ink); border: 2px solid var(--outline); font-size: 0.7rem; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-pill); }
 .fridge-big-name { font-size: 1.3rem; color: var(--ink); margin-bottom: 7px; }
-.fridge-big-desc { color: var(--ink-soft); font-size: 0.87rem; margin-bottom: 20px; font-weight: 500; }
-.fridge-big-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-faint);
-  margin-bottom: 9px;
-  font-weight: 700;
-}
+.fridge-big-desc { color: var(--ink-soft); font-size: 0.87rem; margin-bottom: 20px; font-weight: 600; }
+.fridge-big-meta { display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint); margin-bottom: 9px; font-weight: 700; }
 .fridge-refill {
-  width: 100%;
-  margin-top: 20px;
-  background: linear-gradient(135deg, var(--terracotta), var(--pink));
-  color: #fff;
-  border: none;
-  border-radius: var(--radius);
-  padding: 14px;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 700;
-  box-shadow: 0 5px 14px rgba(255, 179, 138, 0.5);
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  width: 100%; margin-top: 20px; background: var(--peach); color: var(--ink);
+  border: var(--bd-thick); border-radius: var(--radius-pill); padding: 14px;
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 700;
+  box-shadow: var(--pop); transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.fridge-refill:hover { transform: scale(1.02); filter: brightness(1.04); }
-.fridge-refill:active { transform: scale(0.98); }
+.fridge-refill:hover { transform: translate(-2px,-2px); box-shadow: var(--pop-lg); }
+.fridge-refill:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--outline); }
 
-.fridge-card {
-  background: var(--cream-card);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-  border: 2px solid rgba(255, 255, 255, 0.8);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-}
-.fridge-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
-.fridge-card-swatch { height: 100px; position: relative; overflow: hidden; }
+.fridge-card { background: var(--card); border: var(--bd-thick); border-radius: var(--radius); overflow: hidden; box-shadow: var(--pop); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+.fridge-card:hover { transform: translate(-3px,-3px) rotate(-1deg); box-shadow: var(--pop-lg); }
+.fridge-card-swatch { height: 100px; position: relative; overflow: hidden; border-bottom: var(--bd); }
 .fridge-card-swatch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fridge-card-body { padding: 18px; }
 .fridge-card-name { font-size: 1rem; color: var(--ink); margin-bottom: 5px; }
-.fridge-card-desc { color: var(--ink-soft); font-size: 0.8rem; margin-bottom: 12px; line-height: 1.45; font-weight: 500; }
+.fridge-card-desc { color: var(--ink-soft); font-size: 0.8rem; margin-bottom: 12px; line-height: 1.45; font-weight: 600; }
 .fridge-card-stock { font-size: 0.74rem; font-weight: 700; color: var(--ink-faint); }
 .fridge-card-stock.low { color: var(--warn); }
 
-.stockbar-track {
-  width: 100%;
-  height: 8px;
-  background: var(--pink-wash);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-.stockbar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--pink), var(--lilac));
-  border-radius: var(--radius-pill);
-  transition: width 0.5s ease;
-}
-.stockbar-fill.low { background: linear-gradient(90deg, var(--warn), var(--terracotta)); }
+.stockbar-track { width: 100%; height: 10px; background: var(--cream-deep); border: 2px solid var(--outline); border-radius: var(--radius-pill); overflow: hidden; }
+.stockbar-fill { height: 100%; background: var(--pink); border-radius: var(--radius-pill); transition: width 0.5s ease; }
+.stockbar-fill.low { background: var(--warn); }
 
 .fridge-pairings {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 36px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(6px);
-  border-radius: var(--radius-lg);
-  padding: 44px;
-  margin: 64px 0 0;
-  align-items: center;
-  border: 2px solid var(--lilac-soft);
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px;
+  background: var(--lilac-wash); border: var(--bd-thick); border-radius: var(--radius-lg);
+  padding: 40px; margin: 64px 0 0; align-items: center; box-shadow: var(--pop-lg);
 }
 .fridge-pairings-list { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
-.fridge-pairing {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: #fff;
-  border-radius: var(--radius-pill);
-  padding: 9px 18px 9px 9px;
-  box-shadow: var(--shadow-soft);
-}
-.fridge-pairing-dot { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; }
+.fridge-pairing { display: flex; align-items: center; gap: 11px; background: var(--card); border: var(--bd); border-radius: var(--radius-pill); padding: 8px 18px 8px 8px; box-shadow: 3px 3px 0 var(--outline); }
+.fridge-pairing-dot { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--outline); }
 .fridge-pairing-name { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
-.fridge-pairing-note { display: block; font-size: 0.72rem; color: var(--ink-faint); font-weight: 500; }
-
-.fridge-pairings-visual {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.fridge-pairings-bottle {
-  width: 100px;
-  height: 210px;
-  background: linear-gradient(160deg, #ffd9a8, #ff9ec4, #c8a8f0);
-  border-radius: 18px 18px 36px 36px;
-  box-shadow: var(--shadow-glow);
-  animation: float 5s ease-in-out infinite;
-}
-.fridge-pairings-new {
-  margin-top: 16px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--maroon);
-}
+.fridge-pairing-note { display: block; font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; }
+.fridge-pairings-visual { position: relative; display: flex; flex-direction: column; align-items: center; }
+.fridge-pairings-bottle { width: 100px; height: 210px; background: var(--peach); border: var(--bd-thick); border-radius: 18px 18px 36px 36px; box-shadow: var(--pop-lg); animation: float 5s ease-in-out infinite; }
+.fridge-pairings-new { margin-top: 16px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink-d); }
 
 @media (max-width: 860px) {
-  .fridge-top,
-  .fridge-pairings { grid-template-columns: 1fr; }
+  .fridge-top, .fridge-pairings { grid-template-columns: 1fr; }
   .fridge-big-card { grid-column: span 1; }
-  .fridge-feature-title,
-  .fridge-feature-text { max-width: 100%; }
+  .fridge-feature-title, .fridge-feature-text { max-width: 100%; }
   .fridge-feature-circle { opacity: 0.4; }
 }

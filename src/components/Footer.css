@@ -1,46 +1,26 @@
-/* Footer — soft and on-brand. */
-
+/* Footer — sticker style. */
 .footer {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(6px);
-  border-top: 2px solid var(--pink-soft);
-  margin-top: 90px;
+  background: var(--cream);
+  border-top: var(--bd-thick);
+  margin-top: 0;
   padding: 44px 0;
 }
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.footer-name {
-  font-size: 1.3rem;
-  margin-bottom: 5px;
-  background: linear-gradient(120deg, var(--pink), var(--lilac));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.footer-copy { margin: 0; font-size: 0.82rem; color: var(--ink-faint); font-weight: 500; }
-
-.footer-links { display: flex; gap: 30px; flex-wrap: wrap; }
-
-.footer-link {
-  font-size: 0.88rem;
-  color: var(--ink-soft);
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-.footer-link:hover { color: var(--maroon); }
-
-.footer-social { display: flex; gap: 14px; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.footer-name { font-size: 1.4rem; margin-bottom: 5px; color: var(--pink-d); }
+.footer-copy { margin: 0; font-size: 0.82rem; color: var(--ink-faint); font-weight: 600; }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+.footer-link { font-size: 0.88rem; color: var(--ink-soft); font-weight: 700; transition: color 0.2s ease; }
+.footer-link:hover { color: var(--pink-d); }
+.footer-social { display: flex; gap: 12px; }
 .footer-social-link {
-  font-size: 1.2rem;
-  color: var(--ink-soft);
-  transition: color 0.2s ease, transform 0.2s ease;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--bd);
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.footer-social-link:hover { color: var(--maroon); transform: scale(1.15) rotate(-8deg); }
+.footer-social-link:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--outline); }

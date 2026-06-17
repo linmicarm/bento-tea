@@ -77,6 +77,13 @@ export default function Landing() {
       <main>
         {/* ---- HERO --------------------------------------------- */}
         <section className="hero">
+          {/* CSS-drawn sticker doodles (decorative, no emoji). */}
+          <span className="hero-doodle doodle-star d-top" aria-hidden="true" />
+          <span className="hero-doodle doodle-star d-small" aria-hidden="true" />
+          <span className="hero-doodle doodle-blob d-bl" aria-hidden="true" />
+          <span className="hero-doodle doodle-blob d-tr" aria-hidden="true" />
+          <span className="hero-doodle doodle-ring" aria-hidden="true" />
+
           <div className="container hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">Ready-to-sip rituals</p>
@@ -117,7 +124,8 @@ export default function Landing() {
         </section>
 
         {/* ---- CURATED DRINKS ----------------------------------- */}
-        <section className="container curated">
+        <section className="curated">
+          <div className="container">
           <div className="curated-head">
             <div>
               <h2 className="section-title">Curated Drinks</h2>
@@ -155,6 +163,7 @@ export default function Landing() {
               </Link>
             ))}
           </div>
+          </div>
         </section>
 
         {/* ---- THE SIPPING RITUAL ------------------------------- */}
@@ -180,7 +189,8 @@ export default function Landing() {
         </section>
 
         {/* ---- PANTRY ESSENTIALS (bento grid) ------------------- */}
-        <section className="container pantry">
+        <section className="pantry">
+          <div className="container">
           <h2 className="section-title pantry-title">Pantry Essentials</h2>
           <div className="pantry-bento">
             {PANTRY.map((item) => (
@@ -204,6 +214,7 @@ export default function Landing() {
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </section>
       </main>

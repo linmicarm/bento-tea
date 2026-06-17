@@ -1,19 +1,18 @@
-/* NavBar — soft glassy bar with a pink underline. */
+/* NavBar — sticker-book top bar. */
 
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 250, 252, 0.7);
-  backdrop-filter: blur(16px) saturate(1.4);
-  border-bottom: 1.5px solid var(--pink-soft);
+  background: var(--cream);
+  border-bottom: var(--bd-thick);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 74px;
+  height: 76px;
 }
 
 .nav-brand {
@@ -21,71 +20,75 @@
   align-items: center;
   gap: 9px;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 600;
-  background: linear-gradient(120deg, var(--pink), var(--lilac), var(--maroon-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 .nav-brand-mark {
-  font-size: 1.2rem;
-  -webkit-text-fill-color: initial; /* keep the emoji colored */
+  font-size: 1.3rem;
+  background: var(--pink);
+  border: var(--bd);
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 2px 2px 0 var(--outline);
 }
 
-.nav-links { display: flex; gap: 34px; }
+.nav-links { display: flex; gap: 12px; }
 
+/* Each nav link is a little sticker pill; active one is filled. */
 .nav-link {
   position: relative;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  padding: 4px 0;
-  transition: color 0.2s ease;
-}
-.nav-link:hover { color: var(--maroon); }
-.nav-link.active { color: var(--maroon); }
-.nav-link.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--pink), var(--lilac));
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 7px 16px;
+  border: 2.5px solid transparent;
   border-radius: var(--radius-pill);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+.nav-link:hover { background: var(--butter-wash); }
+.nav-link.active {
+  background: var(--butter);
+  border: var(--bd);
+  box-shadow: 3px 3px 0 var(--outline);
 }
 
-.nav-actions { display: flex; gap: 6px; }
+.nav-actions { display: flex; gap: 10px; }
 
 .nav-icon-btn {
   position: relative;
-  background: transparent;
-  border: none;
-  font-size: 1.2rem;
-  padding: 9px;
-  border-radius: var(--radius-pill);
-  transition: background 0.2s ease, transform 0.2s ease;
+  background: var(--card);
+  border: var(--bd);
+  font-size: 1.05rem;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.nav-icon-btn:hover { background: var(--pink-wash); transform: scale(1.1); }
+.nav-icon-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--outline); }
+.nav-icon-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--outline); }
 
 .nav-cart-badge {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  background: linear-gradient(135deg, var(--pink), var(--maroon-soft));
-  color: #fff;
+  top: -6px;
+  right: -6px;
+  background: var(--pink);
+  color: var(--ink);
+  border: 2px solid var(--outline);
   font-family: var(--font-body);
   font-size: 0.62rem;
   font-weight: 700;
-  min-width: 18px;
-  height: 18px;
+  min-width: 20px;
+  height: 20px;
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 4px;
-  box-shadow: 0 2px 6px rgba(255, 158, 196, 0.6);
 }
 
 @media (max-width: 640px) {
