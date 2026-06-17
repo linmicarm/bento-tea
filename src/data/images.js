@@ -169,6 +169,19 @@ export const IMAGES = {
 // Helper: look up an image entry by key, with a safe fallback so a
 // missing key never crashes a component (returns null -> caller can
 // fall back to a gradient).
+//
+// We resolve `file` against Vite's BASE_URL here. The manifest stores
+// root-relative paths like "/images/foo.jpg"; in dev BASE_URL is "/"
+// (so it's unchanged), but in the GitHub Pages build BASE_URL is
+// "/bento-tea/", so the path becomes "/bento-tea/images/foo.jpg".
+// Without this, deployed images 404 because the leading "/" points at
+// the domain root instead of the repo subpath.
 export function img(key) {
-  return IMAGES[key] || null;
+  const entry = IMAGES[key];
+  if (!entry) return null;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, ""); // strip trailing /
+  return {
+    ...entry,
+    file: base + entry.file, // e.g. "/bento-tea" + "/images/foo.jpg"
+  };
 }
