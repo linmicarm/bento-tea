@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Bento Tea</title>
+    <script>
+      // SPA redirect for GitHub Pages.
+      // GH Pages serves this 404.html for any path it doesn't have a
+      // real file for (i.e. all client-side routes like /discover).
+      // We rewrite the URL into a query param and bounce to the app's
+      // index, which reads it back and restores the real route.
+      // pathSegmentsToKeep = 1 because the app lives under /bento-tea/.
+      var pathSegmentsToKeep = 1;
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
