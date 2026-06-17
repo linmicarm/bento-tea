@@ -8,19 +8,23 @@ dashboard) built with React + Vite.
 
 ## Screenshots
 
-> _Drop screenshots into a `screenshots/` folder in the repo root and they'll render below._
-
 **Landing**
 
-![Landing page](screenshots/landing.png)
+<img width="1895" height="946" alt="image" src="https://github.com/user-attachments/assets/c07b030d-2537-46db-83c1-8836b80aeb76" />
+
+<img width="1897" height="938" alt="image" src="https://github.com/user-attachments/assets/9d2ae46c-e761-46a2-8ef2-6bf3152a80d1" />
+
+<img width="1896" height="934" alt="image" src="https://github.com/user-attachments/assets/f8a663df-087c-4745-a973-9fb7d5ed771c" />
+
+<img width="1898" height="938" alt="image" src="https://github.com/user-attachments/assets/6539d17e-9c58-472e-8f97-8273861980f6" />
 
 **Menu**
 
-![Drink menu with filter and search](screenshots/menu.png)
+<img width="670" height="939" alt="image" src="https://github.com/user-attachments/assets/25c833b7-5f9e-4daa-a726-509186a76781" />
 
 **Sip Fridge**
 
-![Fridge dashboard](screenshots/fridge.png)
+<img width="814" height="942" alt="image" src="https://github.com/user-attachments/assets/a1406f0c-1899-4dd5-a818-a31f14b2b4f6" />
 
 ---
 
